@@ -93,8 +93,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Manrope:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="industrial-slate.css" />
+  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="industrial-slate.css?v=13" />
 </head>
 
 <body>
@@ -124,10 +124,14 @@
             <a href="#gallery" class="nav-link">Gallery</a>
             <a href="#contact" class="nav-link">Contact</a>
           </div>
-
           <div class="nav-actions">
             <div class="nav-contact-dropdown">
-              <button type="button" class="nav-phone" id="contactDropdownBtn">Contact Us</button>
+              <button type="button" class="nav-phone" id="contactDropdownBtn" aria-expanded="false" aria-haspopup="true">
+                <span>Contact Us</span>
+                <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
               <div class="dropdown-menu" id="contactDropdownMenu">
                 <a href="tel:9433393977">
                   <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1426,9 +1430,33 @@ All patterns available in Red, Yellow, and Grey with colour-fast pigments."
     const navEl = document.getElementById('nav');
     const navToggle = document.getElementById('navToggle');
 
-    window.addEventListener('scroll', () => {
-      siteHeader.classList.toggle('scrolled', window.scrollY > 30);
-    }, { passive: true });
+    function updateHeaderState() {
+      const scrollY = window.scrollY;
+      
+      // 1. Shrink header pill when scrolled down
+      const isScrolled = scrollY > 25;
+      siteHeader.classList.toggle('scrolled', isScrolled);
+
+      // 2. Dynamic background detection (adapts to light vs dark backgrounds like footer)
+      const headerRect = siteHeader.getBoundingClientRect();
+      const testY = headerRect.top + (headerRect.height / 2);
+
+      let isOverDark = false;
+      const darkSections = document.querySelectorAll('footer, [data-theme="dark"], .dark-section');
+      for (let i = 0; i < darkSections.length; i++) {
+        const rect = darkSections[i].getBoundingClientRect();
+        if (rect.top <= testY && rect.bottom >= testY) {
+          isOverDark = true;
+          break;
+        }
+      }
+
+      siteHeader.classList.toggle('header-dark', isOverDark);
+    }
+
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
+    window.addEventListener('resize', updateHeaderState, { passive: true });
+    updateHeaderState();
 
     navToggle.addEventListener('click', () => {
       const open = navEl.classList.toggle('open');
@@ -1904,12 +1932,16 @@ All patterns available in Red, Yellow, and Grey with colour-fast pigments."
 
       dropdownBtn.addEventListener('click', function (e) {
         e.stopPropagation();
-        dropdownMenu.classList.toggle('show');
+        const isOpen = dropdownMenu.classList.toggle('show');
+        dropdownBtn.classList.toggle('active', isOpen);
+        dropdownBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       });
 
       document.addEventListener('click', function (e) {
         if (!dropdownBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
           dropdownMenu.classList.remove('show');
+          dropdownBtn.classList.remove('active');
+          dropdownBtn.setAttribute('aria-expanded', 'false');
         }
       });
     })();
