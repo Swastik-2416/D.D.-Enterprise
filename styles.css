@@ -1647,27 +1647,8 @@ footer {
 }
 
 .modal-loads td:last-child {
-  position: relative;
   color: var(--primary-navy);
   font-weight: 700;
-}
-
-.modal-loads td:last-child::before,
-.modal-loads td:last-child::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 5rem;
-  top: calc(50% - 2px);
-  height: 4px;
-  border-radius: 2px;
-  background: #dce4ef;
-}
-
-.modal-loads td:last-child::after {
-  background: var(--accent-orange);
-  transform-origin: left;
-  transform: scaleX(var(--load-share));
 }
 
 .modal-usage {

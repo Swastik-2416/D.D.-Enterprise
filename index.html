@@ -93,7 +93,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Manrope:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
   <link rel="stylesheet" href="industrial-slate.css?v=29" />
 </head>
 
@@ -1812,10 +1812,7 @@ Their textured surface provides an attractive appearance while offering practica
           const [thickness, payload] = entry.split(':');
           const row = loads.insertRow();
           row.insertCell().textContent = thickness + ' mm';
-          const loadCell = row.insertCell();
-          loadCell.textContent = payload + ' Ton';
-          // Keep the same 50-tonne scale across all products.
-          loadCell.style.setProperty('--load-share', Number(payload) / 50);
+          row.insertCell().textContent = payload + ' Ton';
         }
         images = (card.dataset.modalImages || '').split(',').filter(Boolean);
         idx = 0; visA = true;
