@@ -93,8 +93,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Manrope:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15" />
-  <link rel="stylesheet" href="industrial-slate.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="industrial-slate.css?v=29" />
 </head>
 
 <body>
@@ -251,7 +251,14 @@
 
             <!-- Right: Product visual card -->
             <div class="hero-visual reveal-right" style="transition-delay:0.12s">
-
+              <p class="hero-service-area">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" aria-hidden="true">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>We serve all over <strong>West Bengal</strong></span>
+              </p>
               <div class="hero-card-main">
                 <div class="hero-card-glow"></div>
                 <div class="hero-card-inner">
@@ -382,14 +389,11 @@
             <div class="products-grid" id="productsGrid">
 
               <!-- ZIG-ZAG -->
-              <article class="product-card" data-modal-title="ZIG-ZAG"
-                data-modal-kicker="Thickness Options — 40MM, 60MM, 80MM" data-modal-desc="The Zig-Zag pattern provides superior interlock strength and stability for driveways, walkways, and patios.
-
-Engineered for high-durability applications including municipal roadways, petroleum service stations, and industrial flooring. The interlocking shape distributes load evenly and resists lateral movement.
-
-Available in 40mm, 60mm, and 80mm thickness to suit light pedestrian through to heavy vehicular load requirements."
-                data-modal-pills="Colour-Fast Pigments|Coverage: 2.89 pcs / sq.ft|Available: Red, Yellow, Grey"
-                data-modal-footer="Built to last. Call us for pricing and availability."
+              <article class="product-card" data-modal-title="Zig-Zag"
+                data-shape="Rectangular" data-dimensions="254 × 127 mm"
+                data-colours="Grey (White), Red, Yellow" data-thickness-label="Block thickness"
+                data-loads="40:10,60:30,80:50"
+                data-modal-desc="Suitable for municipal roadways, petroleum service stations, industrial flooring, and other heavy-duty paving applications. Its interlocking design distributes loads evenly and provides excellent resistance to lateral movement, ensuring stability and durability."
                 data-modal-images="Products New/ZigZag Red.webp, Products New/ZigZag Yellow.webp ">
                 <div class="product-card-image">
                   <img src="Products New/ZigZag Red.webp"
@@ -420,14 +424,11 @@ Available in 40mm, 60mm, and 80mm thickness to suit light pedestrian through to 
               </article>
 
               <!-- COSMOS -->
-              <article class="product-card" data-modal-title="COSMOS (COSMIC)"
-                data-modal-kicker="Thickness Options — 40MM, 60MM" data-modal-desc="The Cosmos paver block features a circular pattern for outdoor surfaces.
-
-Versatile and designed for aesthetic and functional integration within lawns, private courtyards, public parks, and pedestrian walkways. The pattern allows excellent drainage and remains slip-resistant.
-
-Colour-fast pigments ensure the finish retains its appearance over years of outdoor exposure."
-                data-modal-pills="Colour-Fast Pigments|Coverage: 1.85 pcs / sq.ft|Available: Red, Yellow, Grey"
-                data-modal-footer="Ideal for high-visibility public and private spaces."
+              <article class="product-card" data-modal-title="Cosmos (also known as Cosmic)"
+                data-shape="Round" data-dimensions="224 × 224 mm"
+                data-colours="Red, Yellow" data-thickness-label="Block thickness"
+                data-loads="40:20,60:35"
+                data-modal-desc="Versatile and aesthetically appealing, Cosmos Paver Blocks are ideal for lawns, private courtyards, public parks, pedestrian walkways, and landscaped outdoor spaces. Their distinctive pattern enhances visual appeal while allowing effective water drainage. The textured surface also provides improved slip resistance."
                 data-modal-images="Products New/Cosmic Red.webp, Products New/Cosmis Yellow.webp">
                 <div class="product-card-image">
                   <img src="Products New/Cosmic Red.webp"
@@ -458,14 +459,11 @@ Colour-fast pigments ensure the finish retains its appearance over years of outd
               </article>
 
               <!-- DAMRU -->
-              <article class="product-card" data-modal-title="DAMRU" data-modal-kicker="Thickness Options — 40MM, 60MM"
-                data-modal-desc="The Damru paver block features a distinctive hourglass silhouette that delivers both bold visual character and exceptional load-bearing performance.
-
-Engineered for high-traffic pedestrian footpaths and residential housing developments. The shape provides superior interlocking that prevents block migration under repeated use.
-
-Available in multiple colours with colour-fast pigments for long-lasting appearance."
-                data-modal-pills="Colour-Fast Pigments|Coverage: 1.88 pcs / sq.ft|Available: Red, Yellow, Grey"
-                data-modal-footer="Built to last. Call us for full details and pricing."
+              <article class="product-card" data-modal-title="Damru"
+                data-shape="Round plus rectangular" data-dimensions="222 × 222 mm"
+                data-colours="Red, Yellow" data-thickness-label="Block thickness"
+                data-loads="40:20,60:40"
+                data-modal-desc="Suitable for high-traffic pedestrian footpaths, residential housing developments, walkways, and other outdoor paving applications. Its distinctive interlocking shape provides excellent block-to-block connectivity and helps prevent block migration under repeated use, ensuring a stable and durable paved surface."
                 data-modal-images="Products New/Domrup Red.webp, Products New/Domrup Yellow.webp">
                 <div class="product-card-image">
                   <img src="Products New/Domrup Red.webp"
@@ -496,15 +494,11 @@ Available in multiple colours with colour-fast pigments for long-lasting appeara
               </article>
 
               <!-- MAX / BROOK -->
-              <article class="product-card" data-modal-title="MAX (BROOK)"
-                data-modal-kicker="Thickness Options — 40MM, 60MM"
-                data-modal-desc="Max, also known as Brook, is a reliable general-purpose interlocking paver block suited to a wide range of applications.
-
-Optimised for both durability and visual consistency, making it a practical choice for public park landscapes, residential lawns, and pedestrian thoroughfares.
-
-The clean rectangular profile is easy to lay and maintain, with a proven track record on large-scale housing and municipal projects."
-                data-modal-pills="Colour-Fast Pigments|Coverage: 2.25 pcs / sq.ft|Available: Red, Yellow, Grey"
-                data-modal-footer="Reliable, durable and easy to maintain."
+              <article class="product-card" data-modal-title="Max (also known as Brook)"
+                data-shape="Rectangular" data-dimensions="287 × 144 mm"
+                data-colours="Red, Yellow" data-thickness-label="Block thickness"
+                data-loads="40:15,60:40"
+                data-modal-desc="Ideal for public park landscapes, residential lawns, pedestrian thoroughfares, and other outdoor paving applications. Its rectangular design provides an attractive appearance and creates a neat, uniform paving pattern."
                 data-modal-images="Products New/Brook(Max) Red.webp, Products New/Brook(Max) Yellow.webp">
                 <div class="product-card-image">
                   <img src="Products New/Brook(Max) Red.webp" alt="Max Brook rectangular interlocking concrete paver block"
@@ -535,14 +529,11 @@ The clean rectangular profile is easy to lay and maintain, with a proven track r
               </article>
 
               <!-- BRICK -->
-              <article class="product-card" data-modal-title="BRICK"
-                data-modal-kicker="Thickness Options — 40MM, 60MM, 80MM" data-modal-desc="The Brick paver block is a classic rectangular unit that delivers consistent, dependable performance across a wide range of applications.
-
-Suitable for shopfronts and residential entrances through to high-traffic pedestrian footpaths and municipal roadways. The familiar brick profile is easy to specify, install and replace.
-
-Available in 40mm, 60mm, and 80mm thickness with colour-fast pigments."
-                data-modal-pills="Colour-Fast Pigments|Coverage: 4.5 pcs / sq.ft|Available: Red, Yellow, Grey"
-                data-modal-footer="The dependable choice for any paving project."
+              <article class="product-card" data-modal-title="Brick"
+                data-shape="Rectangular" data-dimensions="203 × 102 mm"
+                data-colours="Grey (White), Red, Yellow" data-thickness-label="Block thickness"
+                data-loads="40:8,60:25,80:45"
+                data-modal-desc="Suitable for shopfronts, residential entrances, high-traffic pedestrian footpaths, municipal roadways, and other outdoor paving applications. Its classic brick profile offers a timeless appearance and is easy to specify, install, maintain, and replace."
                 data-modal-images="Products New/Brick Red.webp, Products New/Brick Yellow.webp">
                 <div class="product-card-image">
                   <img src="Products New/Brick Red.webp"
@@ -573,16 +564,13 @@ Available in 40mm, 60mm, and 80mm thickness with colour-fast pigments."
               </article>
 
               <!-- CHEQUERED TILES -->
-              <article class="product-card" data-modal-title="CHEQUERED TILES" data-modal-kicker="Thickness — 30MM"
-                data-modal-desc="Our chequered tiles are available in four distinct patterns to suit a range of architectural preferences:
+              <article class="product-card" data-modal-title="Chequered Tile"
+                data-shape="Square" data-dimensions="305 × 305 mm"
+                data-colours="Red, Yellow" data-thickness-label="Tile thickness"
+                data-loads="30:5"
+                data-modal-desc="Chequered Tiles are suitable for a wide range of residential, commercial, industrial, and outdoor flooring applications. They are ideal for residential flooring, commercial flooring, industrial flooring, pedestrian footpaths, garden walkways, outdoor passages, building entrances, staircases and ramps, public parks, and school and college campuses.
 
-25 Square — Bold five-by-five grid for a clean, modern floor finish.
-36 Ball — Circular tessellation for a unique, tactile surface with enhanced grip.
-Cross — Subtle inset line detail for refined commercial interiors and entryways.
-
-All patterns available in Red, Yellow, and Grey with colour-fast pigments."
-                data-modal-pills="Colour-Fast Pigments|Coverage: 1 pc / sq.ft|3 Pattern Options"
-                data-modal-footer="Sophisticated finish for high-visibility areas."
+Their textured surface provides an attractive appearance while offering practical functionality, improved grip, and durability for everyday flooring requirements."
                 data-modal-images="Products New/Cheker Tile Red 25 Sq.webp, Products New/Cheker Tile Red Cross.webp, Products New/Cheker Tile Red 36 Ball.webp">
                 <div class="product-card-image">
                   <img src="Products New/Cheker Tile Red Cross.webp"
@@ -1283,6 +1271,7 @@ All patterns available in Red, Yellow, and Grey with colour-fast pigments."
               <!-- <a href="tel:9831280397">Manager: Ranjan Dey (+91 98312 80397)</a> -->
               <a href="tel:9330532627">General Manager-Business Operations: Sayan Dey (+91 93305 32627)</a>
               <a href="mailto:info@ddenterprisepaverblock.co.in">info@ddenterprisepaverblock.co.in</a>
+              <button type="button" aria-haspopup="dialog" aria-controls="registration">Certification &amp; Registration</button>
               <a href="Product Catalogue - D. D. ENTERPRISE.pdf" download>Download Catalogue</a>
             </div>
           </div>
@@ -1307,10 +1296,10 @@ All patterns available in Red, Yellow, and Grey with colour-fast pigments."
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-header">
           <div>
-            <div class="modal-kicker" id="modalKicker"></div>
+            <div class="modal-kicker">Product specifications</div>
             <h3 id="modalTitle"></h3>
           </div>
-          <button class="modal-close" id="modalClose" title="Close">&times;</button>
+          <button class="modal-close" id="modalClose" aria-label="Close product details">&times;</button>
         </div>
         <div class="modal-body">
           <div>
@@ -1320,15 +1309,57 @@ All patterns available in Red, Yellow, and Grey with colour-fast pigments."
             </div>
           </div>
           <div>
-            <div class="modal-details-pills" id="modalPills"></div>
+            <dl class="modal-specs">
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10" /></svg>
+                Shape
+              </dt>
+              <dd id="modalShape"></dd>
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16 16 2l6 6L8 22z M6 12l3 3 M10 8l2 2 M14 4l3 3" /></svg>
+                Dimensions
+              </dt>
+              <dd id="modalDimensions"></dd>
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c2 0 3-2 2-4s0-3 2-3h2c2 0 3-1 3-3 0-5-4-8-9-8Z M7 13h.5 M9 9h.5 M13 7h.5 M17 10h.5" /></svg>
+                Available colours
+              </dt>
+              <dd id="modalColours"></dd>
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3h4l1 10 6-4v4l7-4v12z M7 17h1 M12 17h1 M17 17h1" /></svg>
+                Manufacturing method
+              </dt>
+              <dd>Vibrating Press Table</dd>
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5" /></svg>
+                Surface finish
+              </dt>
+              <dd>Textured</dd>
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z M2 12h20 M12 5v7 M7 12v7 M17 12v7" /></svg>
+                Material
+              </dt>
+              <dd>Cement Concrete</dd>
+            </dl>
+            <table class="modal-loads">
+              <caption>Load by thickness</caption>
+              <thead>
+                <tr><th scope="col" id="modalThickness"></th><th scope="col">Suitable payload</th></tr>
+              </thead>
+              <tbody id="modalLoads"></tbody>
+            </table>
+          </div>
+          <div class="modal-usage">
+            <h4>Usage area</h4>
             <p class="modal-desc" id="modalDesc"></p>
           </div>
         </div>
         <div class="modal-footer">
-          <span class="modal-footer-text" id="modalFooterText"></span>
-          <button class="btn btn-gold"
-            onclick="document.getElementById('request-callback').scrollIntoView({behavior:'smooth', block:'center'}); document.getElementById('productModal').classList.remove('open');">
+          <button type="button" class="btn btn-gold" id="modalQuote">
             Get a Quote
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 12h16m-7-7 7 7-7 7" />
+            </svg>
           </button>
         </div>
       </div>
@@ -1568,8 +1599,8 @@ All patterns available in Red, Yellow, and Grey with colour-fast pigments."
     document.getElementById('footerYear').textContent = new Date().getFullYear();
 
     const registrationDialog = document.getElementById('registration');
-    document.querySelector('.registration-card').addEventListener('click', () => {
-      registrationDialog.showModal();
+    document.querySelectorAll('button[aria-controls="registration"]').forEach(button => {
+      button.addEventListener('click', () => registrationDialog.showModal());
     });
     registrationDialog.addEventListener('click', event => {
       if (event.target === registrationDialog) registrationDialog.close();
@@ -1751,11 +1782,9 @@ All patterns available in Red, Yellow, and Grey with colour-fast pigments."
     (function () {
       const overlay = document.getElementById('productModal');
       const closeBtn = document.getElementById('modalClose');
-      const kicker = document.getElementById('modalKicker');
       const title = document.getElementById('modalTitle');
       const desc = document.getElementById('modalDesc');
-      const pills = document.getElementById('modalPills');
-      const footerText = document.getElementById('modalFooterText');
+      const loads = document.getElementById('modalLoads');
       const imgA = document.getElementById('modalImageA');
       const imgB = document.getElementById('modalImageB');
       let images = [], idx = 0, timer = null, visA = true;
@@ -1771,21 +1800,30 @@ All patterns available in Red, Yellow, and Grey with colour-fast pigments."
       function stopAuto() { clearInterval(timer); timer = null; }
 
       function openModal(card) {
-        kicker.textContent = card.dataset.modalKicker || '';
-        title.textContent = card.dataset.modalTitle || card.querySelector('h3')?.textContent || '';
-        desc.textContent = card.dataset.modalDesc || '';
-        footerText.textContent = card.dataset.modalFooter || '';
-        pills.innerHTML = '';
-        (card.dataset.modalPills || '').split('|').forEach(t => {
-          if (!t.trim()) return;
-          const d = document.createElement('div'); d.className = 'modal-pill'; d.textContent = t.trim(); pills.appendChild(d);
-        });
+        const product = card.dataset;
+        title.textContent = product.modalTitle;
+        desc.textContent = product.modalDesc;
+        document.getElementById('modalShape').textContent = product.shape;
+        document.getElementById('modalDimensions').textContent = product.dimensions;
+        document.getElementById('modalColours').textContent = product.colours;
+        document.getElementById('modalThickness').textContent = product.thicknessLabel;
+        loads.replaceChildren();
+        for (const entry of product.loads.split(',')) {
+          const [thickness, payload] = entry.split(':');
+          const row = loads.insertRow();
+          row.insertCell().textContent = thickness + ' mm';
+          const loadCell = row.insertCell();
+          loadCell.textContent = payload + ' Ton';
+          // Keep the same 50-tonne scale across all products.
+          loadCell.style.setProperty('--load-share', Number(payload) / 50);
+        }
         images = (card.dataset.modalImages || '').split(',').filter(Boolean);
         idx = 0; visA = true;
         imgA.src = images[0]?.trim() || ''; imgA.alt = title.textContent; imgA.classList.add('visible');
         imgB.src = ''; imgB.classList.remove('visible');
         overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        overlay.querySelector('.modal-body').scrollTop = 0;
         startAuto();
       }
 
@@ -1800,6 +1838,10 @@ All patterns available in Red, Yellow, and Grey with colour-fast pigments."
       });
 
       closeBtn.addEventListener('click', closeModal);
+      document.getElementById('modalQuote').addEventListener('click', () => {
+        closeModal();
+        document.getElementById('request-callback').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
       overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
       window.addEventListener('keydown', e => {
         if (e.key === 'Escape') closeModal();

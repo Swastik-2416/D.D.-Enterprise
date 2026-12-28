@@ -730,6 +730,30 @@ h3 {
   margin-top: -3.5rem !important;
 }
 
+.hero-service-area {
+  display: flex;
+  width: min(100%, 22rem);
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  padding: 0.6rem 0.875rem;
+  border-radius: 2rem 0 0 2rem;
+  background: linear-gradient(90deg, #ffc548, #ffda78 45%, rgba(255, 218, 120, 0));
+  color: #23364d;
+  font: 500 0.9rem/1.4 var(--font-label);
+}
+
+.hero-service-area svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--primary-navy);
+}
+
+.hero-service-area strong {
+  color: var(--primary-navy);
+}
+
 .hero-card-main {
   background: rgba(255, 255, 255, 0.65) !important;
   backdrop-filter: blur(24px) saturate(1.2) !important;
@@ -1371,6 +1395,10 @@ textarea:focus {
 }
 
 /* === MODAL OVERLAY & POP-IN === */
+body:has(#productModal.open) #site-header {
+  display: none;
+}
+
 .modal-overlay {
   background: rgba(17, 28, 44, 0.65) !important;
   backdrop-filter: blur(8px);
@@ -1385,7 +1413,8 @@ textarea:focus {
 
 /* Modal Image Presentation - Ensure Full Uncropped Visibility with Watermark */
 .modal-img-container {
-  height: 380px !important;
+  height: auto;
+  aspect-ratio: 1;
   background: #0d121a !important;
   border-radius: var(--radius-md) !important;
   overflow: hidden !important;
@@ -2187,7 +2216,14 @@ footer {
   gap: 0.6rem;
 }
 
-.footer-links a {
+.footer-links button {
+  background: none;
+  border: 0;
+  text-align: left;
+  font: inherit;
+}
+
+.footer-links :is(a, button) {
   font-family: var(--font-label) !important;
   font-size: 0.85rem !important;
   color: #e2e8f0 !important;
@@ -2195,7 +2231,7 @@ footer {
   transition: color 200ms var(--ease-smooth), transform 200ms var(--ease-smooth) !important;
 }
 
-.footer-links a:hover {
+.footer-links :is(a, button):hover {
   color: var(--accent-orange) !important;
   transform: translateX(3px) !important;
 }
