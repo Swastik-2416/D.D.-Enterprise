@@ -1617,6 +1617,7 @@ footer {
 }
 
 .modal-loads caption,
+.modal-designs h4,
 .modal-usage h4 {
   text-align: left;
   font: 800 1rem/1.4 var(--font-headline);
@@ -1651,12 +1652,37 @@ footer {
   font-weight: 700;
 }
 
+.modal-designs,
 .modal-usage {
   grid-column: 1 / -1;
   border-top: 1px solid var(--border-light);
   padding-top: 1rem;
 }
 
+.modal-designs li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+
+.modal-designs li + li { border-top: 1px solid var(--border-light); }
+.modal-designs li:last-child { padding-bottom: 0; }
+.modal-designs h5 { font-size: 0.95rem; }
+
+/* Show only the three 112px thumbnails in the supplied 762px design sheet. */
+.modal-designs li::before {
+  content: "";
+  flex: 0 0 56px;
+  height: 56px;
+  border-radius: 9px;
+  background: url("Products New/chequered-designs.jpg") -4.5px -80px / 381px auto no-repeat;
+}
+
+.modal-designs .design-ball::before { background-position-y: -156.5px; }
+.modal-designs .design-cross::before { background-position-y: -233px; }
+
+.modal-designs p,
 .modal-desc {
   font-size: 0.91rem;
   color: var(--text-secondary);
