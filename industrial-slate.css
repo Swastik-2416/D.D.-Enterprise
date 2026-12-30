@@ -970,26 +970,6 @@ body:has(.registration-dialog[open]) {
   text-underline-offset: 3px;
 }
 
-/* === MARQUEE TRUST BAND === */
-.trust-band {
-  background: var(--primary-navy) !important;
-  color: var(--surface-white) !important;
-  padding: 1.25rem 0 !important;
-}
-
-.marquee-item {
-  font-family: var(--font-label) !important;
-  font-weight: 600 !important;
-  font-size: 0.9rem !important;
-  color: #ffffff !important;
-  letter-spacing: 0.03em;
-}
-
-.marquee-sep {
-  background: var(--accent-orange) !important;
-  border-radius: 50% !important;
-}
-
 /* === WHY CHOOSE DDPAVER === */
 .why-choose {
   padding: 4rem 0 0;

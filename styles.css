@@ -641,42 +641,98 @@ section[id] { scroll-margin-top: calc(var(--nav-h) - 4rem); }
   text-transform: uppercase;
 }
 
-/* === MARQUEE / SECTOR BAND ============================== */
+/* === CLIENT MARQUEE === */
 .trust-band {
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--border-0);
-  border-bottom: 1px solid var(--border-0);
-  background: rgba(255,255,255,0.015);
-  overflow: hidden;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0.86), rgba(218, 234, 252, 0.62));
+  border-block: 1px solid rgba(0, 53, 106, 0.1);
+  backdrop-filter: blur(14px);
 }
+
+.client-strip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1.5rem;
+  min-height: 7rem;
+}
+
+.client-strip h2 {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--primary-navy) !important;
+  padding: 0.4rem 1.75rem 0.4rem 0;
+  border-right: 1px solid rgba(0, 53, 106, 0.18);
+}
+
+.client-window {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 24s linear infinite;
+  animation: marquee 36s linear infinite;
 }
-.marquee-track:hover { animation-play-state: paused; }
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-item {
+
+.marquee-track ul {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0 2.5rem;
-  font-size: 0.76rem;
-  color: var(--text-3);
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-weight: 700;
+  justify-content: space-around;
+  min-width: 100vw;
+  list-style: none;
+}
+
+.marquee-track li {
+  display: flex;
+  align-items: center;
+  font: 700 clamp(1.05rem, 1.5vw, 1.35rem)/1.5 var(--font-headline);
+  letter-spacing: -0.025em;
+  color: #1b3959;
   white-space: nowrap;
 }
-.marquee-sep {
-  width: 3px; height: 3px;
-  border-radius: 50%;
-  background: var(--gold);
-  flex-shrink: 0;
-  opacity: 0.6;
+
+.marquee-track li::before {
+  content: "";
+  width: 8px;
+  height: 13px;
+  margin-inline: clamp(1.5rem, 2.6vw, 2.75rem);
+  border-inline: 3px solid #e56b29;
+  transform: skewX(-22deg);
+}
+
+@media (hover: hover) {
+  .client-window:hover .marquee-track { animation-play-state: paused; }
+}
+
+@media (max-width: 700px) {
+  .client-strip {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.6rem;
+    padding-block: 0.75rem 1.25rem;
+  }
+  .client-strip h2 { border: 0; padding: 0; }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-strip { display: block; padding-block: 1.5rem; }
+  .client-strip h2 { text-align: center; border: 0; padding: 0 0 1rem; }
+  .client-window { mask-image: none; }
+  .marquee-track { animation: none; width: 100%; }
+  .marquee-track ul {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 2rem;
+    padding-inline: 1rem;
+  }
+  .marquee-track li { white-space: normal; text-align: center; }
+  .marquee-track ul[aria-hidden], .marquee-track li::before { display: none; }
 }
 
 /* === PRODUCTS SECTION =================================== */
@@ -1659,28 +1715,11 @@ footer {
   padding-top: 1rem;
 }
 
-.modal-designs li {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding-block: 0.75rem;
-}
-
+.modal-designs ul { list-style: none; padding: 0; }
+.modal-designs li { padding-block: 0.75rem; }
 .modal-designs li + li { border-top: 1px solid var(--border-light); }
 .modal-designs li:last-child { padding-bottom: 0; }
 .modal-designs h5 { font-size: 0.95rem; }
-
-/* Show only the three 112px thumbnails in the supplied 762px design sheet. */
-.modal-designs li::before {
-  content: "";
-  flex: 0 0 56px;
-  height: 56px;
-  border-radius: 9px;
-  background: url("Products New/chequered-designs.jpg") -4.5px -80px / 381px auto no-repeat;
-}
-
-.modal-designs .design-ball::before { background-position-y: -156.5px; }
-.modal-designs .design-cross::before { background-position-y: -233px; }
 
 .modal-designs p,
 .modal-desc {

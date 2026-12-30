@@ -93,8 +93,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Manrope:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=19" />
-  <link rel="stylesheet" href="industrial-slate.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="industrial-slate.css?v=30" />
 </head>
 
 <body>
@@ -318,26 +318,23 @@
         </div>
       </section>
 
-      <!-- ═══════════════ SECTOR MARQUEE BAND ═════════════════ -->
-      <div class="trust-band">
-        <div class="marquee-track">
-          <div class="marquee-item"><span class="marquee-sep"></span>Railways</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Malls &amp; Hotels</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Residential Housing</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Educational Campuses</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Industrial Estates</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Municipal Roads</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Petroleum Service Stations</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Public Parks &amp; Walkways</div>
-          <!-- Duplicate for seamless loop -->
-          <div class="marquee-item"><span class="marquee-sep"></span>Railways</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Malls &amp; Hotels</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Residential Housing</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Educational Campuses</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Industrial Estates</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Municipal Roads</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Petroleum Service Stations</div>
-          <div class="marquee-item"><span class="marquee-sep"></span>Public Parks &amp; Walkways</div>
+      <div class="trust-band" role="region" aria-labelledby="clients-title">
+        <div class="container client-strip">
+          <h2 id="clients-title">Our <span class="grad">Clients</span></h2>
+          <div class="client-window">
+            <div class="marquee-track">
+              <ul>
+                <li>Crescent Foundry Co Pvt Ltd.</li>
+                <li>Elque Group</li>
+                <li>Indian Railway</li>
+                <li>Bengal Srishti Developer Pvt. Limited</li>
+                <li>Starburst Motors Pvt. Ltd.</li>
+                <li>Happy Valley Park</li>
+                <li>Eastern Devcon Limited</li>
+                <li>Asokhnagar Municipality</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -979,7 +976,7 @@ Their textured surface provides an attractive appearance while offering practica
       <section id="contact" class="contact-section">
         <div class="container">
           <div style="text-align:center; margin-bottom:2.5rem;" class="reveal">
-            <div class="section-eyebrow" style="justify-content:center;">Factory Location</div>
+            <div class="section-eyebrow" style="justify-content:center;">Office and Factory Location</div>
           </div>
 
           <!-- Find Us: full-width map strip -->
@@ -1345,23 +1342,17 @@ Their textured surface provides an attractive appearance while offering practica
           <div class="modal-designs" hidden>
             <h4>Available designs</h4>
             <ul>
-              <li class="design-square">
-                <div>
-                  <h5>25 Square</h5>
-                  <p>Bold five-by-five grid pattern offering a clean, modern, and uniform floor finish.</p>
-                </div>
+              <li>
+                <h5>25 Square</h5>
+                <p>Bold five-by-five grid pattern offering a clean, modern, and uniform floor finish.</p>
               </li>
-              <li class="design-ball">
-                <div>
-                  <h5>36 Ball</h5>
-                  <p>Circular tessellation pattern creating a unique, tactile surface with enhanced grip and decorative appeal.</p>
-                </div>
+              <li>
+                <h5>36 Ball</h5>
+                <p>Circular tessellation pattern creating a unique, tactile surface with enhanced grip and decorative appeal.</p>
               </li>
-              <li class="design-cross">
-                <div>
-                  <h5>Cross</h5>
-                  <p>Subtle inset cross-line detailing for refined commercial interiors, entrances, and contemporary flooring.</p>
-                </div>
+              <li>
+                <h5>Cross</h5>
+                <p>Subtle inset cross-line detailing for refined commercial interiors, entrances, and contemporary flooring.</p>
               </li>
             </ul>
           </div>
@@ -1610,6 +1601,12 @@ Their textured surface provides an attractive appearance while offering practica
     btt.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+
+    // Repeat the client list for a seamless loop without duplicating screen reader content.
+    const clientTrack = document.querySelector('.marquee-track');
+    const clientCopy = clientTrack.querySelector('ul').cloneNode(true);
+    clientCopy.setAttribute('aria-hidden', 'true');
+    clientTrack.append(clientCopy);
 
     // ─── FOOTER YEAR ──────────────────────────────────────────
     document.getElementById('footerYear').textContent = new Date().getFullYear();
