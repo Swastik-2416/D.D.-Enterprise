@@ -2547,20 +2547,23 @@ footer {
     gap: 0.5rem !important;
   }
 
-  /* Gallery Grid */
-  .gallery-grid {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 0.75rem !important;
-  }
-
+  /* Leave the next photo partly visible to suggest swiping. */
+  .gallery-grid,
   .gallery-grid-4 {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 0.75rem !important;
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    padding-bottom: 0.75rem;
   }
 
-  .gallery-item.featured {
-    grid-column: span 2 !important;
-    aspect-ratio: 16/9 !important;
+  .gallery-section .gallery-item {
+    flex: 0 0 min(84%, 32rem);
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    scroll-snap-align: start;
   }
 
   /* Contact Section */
@@ -2631,17 +2634,6 @@ footer {
 
   .hero-product-grid {
     grid-template-columns: repeat(2, 1fr) !important;
-  }
-
-  /* Gallery Small Mobile */
-  .gallery-grid,
-  .gallery-grid-4 {
-    grid-template-columns: 1fr !important;
-  }
-
-  .gallery-item.featured {
-    grid-column: span 1 !important;
-    aspect-ratio: 4/3 !important;
   }
 
   /* Footer */
